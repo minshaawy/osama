@@ -153,6 +153,9 @@ a:hover{color:var(--accent)}
   opacity:.85;
   pointer-events:none;
 }
+.hero-portrait .portrait-light{display:none}
+:root[data-theme="light"] .hero-portrait .portrait-dark{display:none}
+:root[data-theme="light"] .hero-portrait .portrait-light{display:block}
 .hero-portrait img{
   width:100%;height:100%;
   object-fit:cover;
@@ -430,7 +433,8 @@ a:hover{color:var(--accent)}
     </h1>
   </div>
   <div class="hero-portrait reveal">
-    <img src="osama.png" alt="Osama Alaa, Product Designer">
+    <img class="portrait-dark" src="osama.png" alt="Osama Alaa, Product Designer">
+    <img class="portrait-light" src="osama-light.png" alt="Osama Alaa, Product Designer">
     <div class="badge">Available for work</div>
   </div>
   <div class="hero-meta reveal">
