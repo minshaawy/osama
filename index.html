@@ -123,7 +123,8 @@
   </section>
 </div>
 </main>
-<script src="content.js"></script>
+<!-- The number changes every ten minutes, so an edited content.js is not held back by the cache. -->
+<script>document.write('<script src="content.js?'+Math.floor(Date.now()/6e5)+'"><\/script>')</script>
 <script src="site.js"></script>
 <script src="play.js"></script>
 <script src="cases.js"></script>

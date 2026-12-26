@@ -15,7 +15,7 @@ const DEMOS = {
     const b = [...d.querySelectorAll('.pick button')], r = d.querySelector('input'), s = d.querySelector('.slide'), o = d.querySelector('.track'), l = [...o.children], q = d.querySelector('.q'), t = d.querySelector('b'), redo = d.querySelector('.redo'); let ids = [];
     b.forEach(x => x.onclick = () => { b.forEach(y => y.setAttribute('aria-pressed', y === x)); r.disabled = false; s.classList.add('on'); });
     const send = () => { if (+r.value < 92) return; r.disabled = true; t.textContent = b.find(x => x.getAttribute('aria-pressed') === 'true').textContent + ' claim'; q.textContent = 'You can close the app now.'; d.querySelector('.pick').hidden = s.hidden = true; o.hidden = false; l.forEach((x, i) => ids.push(setTimeout(() => { x.classList.add('ok'); if (i === 2) redo.hidden = false; }, still.matches ? 0 : 250 + i * 1100))); };
-    r.oninput = () => { s.style.setProperty('--p', r.value); send(); }; r.onchange = () => { if (+r.value < 92) { r.value = 0; s.style.setProperty('--p', 0); } };
+    r.oninput = () => { s.style.setProperty('--p', r.value); send(); }; r.onpointerup = r.onpointercancel = () => { if (+r.value < 92) { r.value = 0; s.style.setProperty('--p', 0); } };
     redo.onclick = () => { ids.forEach(clearTimeout); ids = []; l.forEach(x => x.classList.remove('ok')); b.forEach(y => y.setAttribute('aria-pressed', false)); r.value = 0; s.style.setProperty('--p', 0); s.classList.remove('on'); t.textContent = 'New claim'; q.textContent = 'What happened?'; d.querySelector('.pick').hidden = s.hidden = false; o.hidden = redo.hidden = true; b[0].focus(); }; return d; },
 
   eand: () => {
@@ -53,7 +53,7 @@ function sync() {
   const id = location.hash.startsWith('#case-') ? location.hash.slice(6) : null; if (id && cases[id]) { const was = open; fill(id); open = id; if (!dlg.open) dlg.showModal(); document.documentElement.classList.add('reading'); dlg.querySelector('h2').focus({ preventScroll: true }); if (was && !still.matches) dlg.querySelector('.cbody').animate([{ opacity: 0, transform: 'translateY(30px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
   else if (open) { const id = open; open = back = null; dlg.close(); document.documentElement.classList.remove('reading'); document.querySelector(`[data-case="${id}"].open`)?.focus({ preventScroll: true }); }
 }
-dlg.addEventListener('cancel', e => { e.preventDefault(); shut(); }); addEventListener('hashchange', sync);
+dlg.addEventListener('cancel', e => { e.preventDefault(); shut(); }); dlg.addEventListener('close', () => { if (open && !dlg.open) shut(); }); addEventListener('hashchange', sync);
 document.querySelectorAll('.open[data-case]').forEach(b => b.addEventListener('click', () => { back = true; }));
 sync();
 })();
